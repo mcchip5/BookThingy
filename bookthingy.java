@@ -25,14 +25,11 @@ public class bookthingy{
 				String line = "";
 				while((line = br.readLine()) != null){
 					String outLine = "";
-
-					String[] tokens = line.split(" ");
-					for (String token : tokens){
-						for (int x = 0; x < token.length(); x++){
-							outLine = token.charAt(x) + outLine;
-						}
-
+					for (int x = 0; x < 10000; x++){
+						if (line.length() > 0)
+							line = line + line.charAt(line.length() - 1);
 					}
+					outLine = outLine + line;
 					bw.write(outLine);
 					bw.newLine();
 				}
